@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Publicações | Dra. Iris Nabolotnyj Martinez</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #330000;
+            color: #FFFFFF;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 55px;
+            background-color: #220000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+            position: fixed;
+            left: 0; top: 0; bottom: 0;
+            z-index: 10;
+        }
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .sidebar nav a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.65);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            transition: 0.25s ease;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+        .sidebar nav a:hover,
+        .sidebar nav a.ativo { color: #FFFFFF; }
+
+        /* MAIN */
+        .main-content {
+            flex: 1;
+            margin-left: 55px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TOPO */
+        .topo-info {
+            padding: 2.5rem 2.5rem 0 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .frase-esquerda {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #FFFFFF;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .temas-topo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .temas-topo .ponto {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0 0.15em;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* CONTEÚDO PUBLICAÇÕES */
+        .pub-section {
+            flex: 1;
+            padding: 4rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pub-intro {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.9);
+            max-width: 900px;
+            margin-bottom: 3.5rem;
+            text-align: justify;
+        }
+
+        /* SISTEMA DE ABAS */
+        .tab-container {
+            width: 100%;
+        }
+
+        /* Esconder os inputs de rádio */
+        .tab-container input[type="radio"] {
+            display: none;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-buttons label {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            padding: 0.8rem 2.5rem 0.8rem 0.5rem; /* Mais espaço à direita */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px; /* Para sobrepor a borda principal */
+        }
+
+        .tab-buttons label:hover {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Lógica CSS para alternar as abas */
+        #tab1:checked ~ .tab-buttons label[for="tab1"],
+        #tab2:checked ~ .tab-buttons label[for="tab2"] {
+            color: #FFFFFF;
+            border-bottom: 2px solid #FFFFFF;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #tab1:checked ~ .tab-content#content1 {
+            display: block;
+        }
+        #tab2:checked ~ .tab-content#content2 {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* LISTA DE PUBLICAÇÕES CIENTÍFICAS */
+        .pub-item {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid rgba(255,255,255,0.2);
+            text-align: justify;
+        }
+        .pub-item strong { color: #FFFFFF; font-weight: 600; }
+        .pub-item em { color: rgba(255,255,255,0.6); }
+
+        .pub-item a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+        .pub-item a:hover {
+            color: #FFFFFF;
+            border-bottom: 1px solid #FFFFFF;
+        }
+
+        /* EM CONSTRUÇÃO - ENSAIOS */
+        .construcao-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            padding: 3.5rem 2rem;
+            text-align: center;
+            border-radius: 4px;
+            margin-top: 2rem;
+        }
+
+        .construcao-box span {
+            display: block;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: rgba(255,255,255,0.2);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .construcao-box p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        /* RODAPÉ */
+        .direitos {
+            padding: 2.5rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: 55px; position: static;
+                padding: 0 15px;
+            }
+            .sidebar nav {
+                flex-direction: row; gap: 1.5rem;
+                justify-content: center; width: 100%;
+            }
+            .sidebar nav a {
+                writing-mode: horizontal-tb; transform: none;
+                font-size: 0.85rem;
+            }
+            .main-content { margin-left: 0; min-height: calc(100vh - 55px); }
+            
+            .pub-section { padding: 3rem 1.5rem; }
+            .pub-intro { font-size: 1.15rem; }
+            .tab-buttons label { font-size: 1.2rem; padding: 0.8rem 1.5rem 0.8rem 0.5rem; }
+            .pub-item { font-size: 1.1rem; }
+            .construcao-box span { font-size: 2.5rem; }
+            .construcao-box p { font-size: 1.1rem; }
+
+            .topo-info {
+                padding: 1.5rem 1.5rem 0 1.5rem;
+                flex-direction: column; align-items: center;
+                gap: 0.8rem; text-align: center;
+            }
+            .frase-esquerda { white-space: normal; font-size: 1rem; }
+            .temas-topo { font-size: 1rem; white-space: normal; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <nav>
+            <a href="quem-sou.html">Quem sou</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="publicacoes.html" class="ativo">Publicações</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topo-info">
+            <span class="frase-esquerda">O que não se nomeia, não se conhece.</span>
+            <span class="temas-topo">
+                Política <span class="ponto">·</span> Gênero <span class="ponto">·</span> Memória
+            </span>
+        </div>
+
+        <section class="pub-section">
+
+            <div class="pub-intro">
+                A produção acadêmica que aqui se apresenta reflete meu compromisso com a pesquisa de ponta nas áreas de teoria política, estudos de gênero e políticas públicas. 
+            </div>
+
+            <!-- SISTEMA DE ABAS -->
+            <div class="tab-container">
+                
+                <!-- Inputs para controlar as abas -->
+                <input type="radio" name="abas" id="tab1" checked>
+                <input type="radio" name="abas" id="tab2">
+
+                <!-- Botões das abas -->
+                <div class="tab-buttons">
+                    <label for="tab1">Científicas</label>
+                    <label for="tab2">Ensaios</label>
+                </div>
+
+                <!-- CONTEÚDO ABA 1: CIENTÍFICAS -->
+                <div class="tab-content" id="content1">
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (202x).</strong> “[Título do Livro: A Democracia Brasileira pelo Olhar das Mulheres]”. <em>Editora Zouk</em>. <a href="https://www.editorazouk.com.br/pd-986bf5--pre-venda-a-democracia-brasileira-pelo-olhar-das-mulheres.html" target="_blank">[Acessar Editora]</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (2026).</strong> “[Título do Artigo em Português]”. <em>Revista de Sociologia e Política</em>, v. 45. <a href="https://doi.org/10.1590/0103-3352.2026.45.290136pt" target="_blank">[Acessar DOI (PT)]</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (2026).</strong> “[Título do Artigo em Inglês]”. <em>Revista de Sociologia e Política</em>, v. 45. <a href="https://doi.org/10.1590/0103-3352.2026.45.290136en" target="_blank">[Acessar DOI (EN)]</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (2024).</strong> “[Título do Artigo]”. <em>REI - Revista Estudos Interdisciplinares</em>, v. 6, n. 3. <a href="https://doi.org/10.56579/rei.v6i3.1184" target="_blank">[Acessar DOI]</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (202x).</strong> “[Título do E-book]”. <em>UICLAP Editora</em>. <a href="https://loja.uiclap.com/titulo/ua50296/" target="_blank">[Acessar E-book]</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (202x).</strong> “[Título do Artigo]”. <em>Revista Divers@ (UFPR)</em>, v. 13, n. 2. <a href="https://doi.org/10.5380/diver.v13i2.76934" target="_blank">[Acessar DOI]</a>
+                    </div>
+
+                    <div class="pub-item">
+                        <strong>Martinez, I. N. (202x).</strong> “[Título do Artigo]”. <em>Revista Gestus</em>, v. 2. <a href="https://doi.org/10.5380/gestus.v2i0.81071" target="_blank">[Acessar DOI]</a>
+                    </div>
+                </div>
+
+                <!-- CONTEÚDO ABA 2: ENSAIOS -->
+                <div class="tab-content" id="content2">
+                    <div class="construcao-box">
+                        <span>Em construção</span>
+                        <p>Em breve, este espaço será dedicado a ensaios, crônicas e colunas de opinião sobre a atualidade, política e direitos humanos. Fique atento!</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="direitos">
+            &copy; 2026 Dra. Iris Nabolotnyj Martinez. Todos os direitos reservados.
+        </footer>
+
+    </main>
+
+</body>
+</html>
