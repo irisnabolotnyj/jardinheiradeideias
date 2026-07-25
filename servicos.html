@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serviços | Dra. Iris Nabolotnyj Martinez</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #330000;
+            color: #FFFFFF;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 55px;
+            background-color: #220000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+            position: fixed;
+            left: 0; top: 0; bottom: 0;
+            z-index: 10;
+        }
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .sidebar nav a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.65);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            transition: 0.25s ease;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+        .sidebar nav a:hover,
+        .sidebar nav a.ativo { color: #FFFFFF; }
+
+        /* MAIN */
+        .main-content {
+            flex: 1;
+            margin-left: 55px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TOPO */
+        .topo-info {
+            padding: 2.5rem 2.5rem 0 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .frase-esquerda {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #FFFFFF;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .temas-topo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .temas-topo .ponto {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0 0.15em;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* GRID SERVIÇOS */
+        .sv-section {
+            flex: 1;
+            padding: 4rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sv-intro {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.9);
+            max-width: 900px;
+            margin-bottom: 3.5rem;
+            text-align: justify;
+        }
+
+        .sv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3.5rem;
+        }
+
+        /* CARD DE SERVIÇO */
+        .sv-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.5rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sv-card h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+        }
+
+        .sv-card .sub-titulo {
+            font-size: 1.2rem;
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sv-card p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+            text-align: justify;
+            flex-grow: 1;
+        }
+
+        .sv-card .item-aninhado {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.8);
+            padding-left: 1.5rem;
+            border-left: 2px solid rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+        }
+        .sv-card .item-aninhado strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .btn-form {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.9rem 2.2rem;
+            margin-top: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .btn-form:hover {
+            background: #FFFFFF;
+            color: #330000;
+        }
+
+        /* GALERIA DE FOTOS */
+        .galeria-titulo {
+            font-weight: 500;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .galeria-grid img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* RODAPÉ */
+        .direitos {
+            padding: 2.5rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: 55px; position: static;
+                padding: 0 15px;
+            }
+            .sidebar nav {
+                flex-direction: row; gap: 1.5rem;
+                justify-content: center; width: 100%;
+            }
+            .sidebar nav a {
+                writing-mode: horizontal-tb; transform: none;
+                font-size: 0.85rem;
+            }
+            .main-content { margin-left: 0; min-height: calc(100vh - 55px); }
+            
+            .sv-section { padding: 3rem 1.5rem; }
+            .sv-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .sv-intro { font-size: 1.15rem; }
+            .sv-card h2 { font-size: 1.6rem; }
+            
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .topo-info {
+                padding: 1.5rem 1.5rem 0 1.5rem;
+                flex-direction: column; align-items: center;
+                gap: 0.8rem; text-align: center;
+            }
+            .frase-esquerda { white-space: normal; font-size: 1rem; }
+            .temas-topo { font-size: 1rem; white-space: normal; }
+        }
+        
+        @media (max-width: 600px) {
+            .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <nav>
+            <a href="quem-sou.html">Quem sou</a>
+            <a href="servicos.html" class="ativo">Serviços</a>
+            <a href="publicacoes.html">Publicações</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topo-info">
+            <span class="frase-esquerda">O que não se nomeia, não se conhece.</span>
+            <span class="temas-topo">
+                Política <span class="ponto">·</span> Gênero <span class="ponto">·</span> Memória
+            </span>
+        </div>
+
+        <section class="sv-section">
+
+            <div class="sv-intro">
+                Com mais de uma década dedicada à teoria política, aos estudos de gênero e à construção de políticas públicas para mulheres, minha atuação profissional se desdobra em duas frentes complementares: a palavra que forma e a ação que transforma. As palestras levam o debate sobre memória, democracia e identidade a espaços acadêmicos e institucionais. Já a consultoria política organizacional traduz esse conhecimento em ferramentas concretas para instituições que buscam construir ambientes mais justos, diversos e alinhados às pautas contemporâneas.
+            </div>
+
+            <div class="sv-grid">
+
+                <!-- CARD 1: PALESTRAS -->
+                <div class="sv-card">
+                    <h2>Palestras</h2>
+                    <div class="sub-titulo">Formação &amp; Conscientização</div>
+                    <p>
+                        Palestras sob medida para universidades, empresas, coletivos e órgãos públicos. Abordo temas como memória política, democracia, feminismo, interseccionalidade e políticas afirmativas, sempre com uma perspectiva crítica e humanista.
+                    </p>
+                    <a href="https://forms.gle/yXH4eGcfhtZ7Anfk7" target="_blank" class="btn-form">Agendar Palestra</a>
+                </div>
+
+                <!-- CARD 2: PESQUISA -->
+                <div class="sv-card">
+                    <h2>Pesquisa</h2>
+                    <div class="sub-titulo">Produção de Conhecimento &amp; Estratégia</div>
+                    
+                    <div class="item-aninhado">
+                        <strong>Consultoria Política Organizacional</strong><br>
+                        Assessoria estratégica para organizações, partidos e movimentos sociais na implementação de políticas de gênero, gestão de diversidade e fortalecimento institucional. 
+                    </div>
+
+                    <p>
+                        Desenvolvimento de pesquisas acadêmicas, laudos técnicos, pareceres e diagnósticos sociopolíticos voltados à transformação social e à equidade.
+                    </p>
+                    <a href="https://forms.gle/n9pqJkimWSM46sUB7" target="_blank" class="btn-form">Solicitar Consultoria</a>
+                </div>
+
+            </div>
+
+            <!-- GALERIA DE IMAGENS -->
+            <h2 class="galeria-titulo">Registros da Atuação</h2>
+            <div class="galeria-grid">
+                <img src="palestra-auditorio.jpg" alt="Plateia em palestra sobre Ciência Política" />
+                <img src="encontro-noturno.jpg" alt="Encontro de mulheres em espaço público noturno" />
+                <img src="livro-aborto.jpg" alt="Ciclo de leituras sobre aborto e feminicídio" />
+                <img src="palestra-podium.jpg" alt="Dra. Iris proferindo palestra no púlpito" />
+                <img src="grupo-sala.jpg" alt="Grupo de alunos e pesquisadores em sala de aula" />
+                <img src="grupo-quadro.jpg" alt="Grupo reunido em frente ao quadro de anotações" />
+            </div>
+
+        </section>
+
+        <footer class="direitos">
+            &copy; 2026 Dra. Iris Nabolotnyj Martinez. Todos os direitos reservados.
+        </footer>
+
+    </main>
+
+</body>
+</html>
