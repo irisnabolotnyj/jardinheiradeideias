@@ -90,7 +90,7 @@
             vertical-align: middle;
         }
 
-        /* GRID — Distribuição uniforme com espaçamento controlado */
+        /* GRID */
         .qs-section {
             flex: 1;
             display: grid;
@@ -100,7 +100,7 @@
             gap: 3rem;
         }
 
-        /* COLUNA FOTO — Centralizada horizontalmente */
+        /* COLUNA FOTO */
         .qs-foto-col {
             display: flex;
             flex-direction: column;
@@ -155,15 +155,17 @@
             letter-spacing: 0.3px;
         }
 
-        /* COLUNA TEXTO */
+        /* COLUNA TEXTO - Ajustes de alinhamento e fonte */
         .qs-texto-col {
-            border-left: none;
+            display: flex;
+            flex-direction: column;
+            padding-left: 4rem; /* Move o texto para a esquerda para enquadrar com a foto */
         }
 
         /* TÍTULO PRINCIPAL */
         .qs-label {
             font-weight: 500;
-            font-size: 1.6rem;
+            font-size: 1.8rem; /* Aumentado */
             letter-spacing: 3px;
             text-transform: uppercase;
             color: #FFFFFF;
@@ -171,9 +173,9 @@
             display: block;
         }
 
-        /* CORPO DE TEXTO */
+        /* CORPO DE TEXTO - Fontes aumentadas para 1.3rem */
         .qs-abertura {
-            font-size: 1.15rem;
+            font-size: 1.3rem; /* Aumentado */
             font-weight: 400;
             line-height: 1.95;
             color: rgba(255,255,255,0.9);
@@ -185,7 +187,7 @@
             margin-bottom: 2.8rem;
         }
         .qs-sou-tantas {
-            font-size: 1.15rem;
+            font-size: 1.3rem; /* Aumentado */
             font-weight: 400;
             font-style: italic;
             color: #FFFFFF;
@@ -193,7 +195,7 @@
         }
         .qs-genealogia span {
             display: block;
-            font-size: 1.15rem;
+            font-size: 1.3rem; /* Aumentado */
             font-weight: 400;
             line-height: 1.85;
             color: rgba(255,255,255,0.75);
@@ -205,7 +207,7 @@
         }
 
         .qs-corpo {
-            font-size: 1.15rem;
+            font-size: 1.3rem; /* Aumentado */
             font-weight: 400;
             line-height: 1.95;
             color: rgba(255,255,255,0.8);
@@ -215,7 +217,7 @@
         .qs-corpo strong { font-weight: 600; color: #FFFFFF; }
 
         .qs-citacao {
-            font-size: 1.15rem;
+            font-size: 1.3rem; /* Aumentado */
             font-style: italic;
             font-weight: 400;
             line-height: 1.7;
@@ -273,11 +275,21 @@
             }
             .qs-foto-wrapper { max-width: 280px; padding: 10px; }
             .qs-nome-foto { max-width: 280px; }
+            
             .qs-texto-col {
                 border-top: 1px solid rgba(255,255,255,0.13);
                 padding-top: 2.5rem;
+                padding-left: 0; /* Reseta o alinhamento no mobile */
             }
-            .qs-label { font-size: 1.4rem; margin-bottom: 1.8rem; }
+            
+            /* Redução das fontes no mobile para boa legibilidade */
+            .qs-label { font-size: 1.6rem; margin-bottom: 1.8rem; }
+            .qs-abertura { font-size: 1.15rem; }
+            .qs-sou-tantas { font-size: 1.15rem; }
+            .qs-genealogia span { font-size: 1.15rem; }
+            .qs-corpo { font-size: 1.15rem; }
+            .qs-citacao { font-size: 1.15rem; }
+
             .topo-info {
                 padding: 1.5rem 1.5rem 0 1.5rem;
                 flex-direction: column;
@@ -306,7 +318,7 @@
         <div class="topo-info">
             <span class="frase-esquerda">O que não se nomeia, não se conhece.</span>
             <span class="temas-topo">
-                Teoria Política <span class="ponto">·</span> Gênero <span class="ponto">·</span> Memória
+                Política <span class="ponto">·</span> Gênero <span class="ponto">·</span> Memória
             </span>
         </div>
 
@@ -314,7 +326,6 @@
 
             <div class="qs-foto-col">
                 <div class="qs-foto-wrapper">
-                    <!-- Nome simplificado para evitar quebras de link em navegadores locais -->
                     <img src="foto-iris.jpg" alt="Dra. Iris Nabolotnyj Martinez" />
                 </div>
 
@@ -339,7 +350,7 @@
                 </div>
 
                 <div class="qs-corpo">
-                    <p>Nasci em São Borja, na fronteira do Rio Grande do Sul com a Argentina. Crescer nessa cidade durante os anos 1990 aguçou o meu olhar sobre a memória política do país — fortemente marcada por figures como Aparício Mariense, Getúlio Vargas, João Goulart e Leonel Brizola — e sobre o que se preserva e o que se apaga. Meu pai foi radialista e figura pública; herdei dele o compromisso com a palavra que alcança quem precisa. Minha avó materna era curandeira guarani. Com ela, aprendi que há formas de saber que precedem e excedem o que a academia chama de conhecimento.</p>
+                    <p>Nasci em São Borja, na fronteira do Rio Grande do Sul com a Argentina. Crescer nessa cidade durante os anos 1990 aguçou o meu olhar sobre a memória política do país — fortemente marcada por figuras como Aparício Mariense, Getúlio Vargas, João Goulart e Leonel Brizola — e sobre o que se preserva e o que se apaga. Meu pai foi radialista e figura pública; herdei dele o compromisso com a palavra que alcança quem precisa. Minha avó materna era curandeira guarani. Com ela, aprendi que há formas de saber que precedem e excedem o que a academia chama de conhecimento.</p>
 
                     <p>Ser mulher e estudar política transformou-me: impulsionou-me para o mundo e fez-me enxergar dores além das minhas.</p>
 
